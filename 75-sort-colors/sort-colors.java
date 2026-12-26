@@ -9,7 +9,9 @@ class Solution {
                 nums[low++] = nums[mid];
                 nums[mid++] = temp;
             } 
-            else if (nums[mid] == 1) mid++;
+            else if (nums[mid] == 1) {
+                mid++;
+            } 
             else {
                 int tmp = nums[mid];
                 nums[mid] = nums[high];
