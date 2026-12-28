@@ -1,7 +1,7 @@
 class Solution {
     public int longestConsecutive(int[] nums) {
         int n = nums.length;
-        int longn = 0;
+        int longest = 0;
         Set<Integer> set = new HashSet<>();
         for(int i = 0 ; i < n ; i++) set.add(nums[i]);
         for(int curr : set){
@@ -12,9 +12,9 @@ class Solution {
                     num = num + 1;
                     length++;
                 }
-                longn = Math.max(longn,length);
+                longest = Math.max(longest,length);
             }
         }
-        return longn;
+        return longest;
     }
 }
