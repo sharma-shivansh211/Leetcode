@@ -1,15 +1,10 @@
 class Solution {
     public boolean isSubsequence(String s, String t) {
-        int first = 0;
-        int second = 0;
-
-        while (first < s.length() && second < t.length()) {
-            if (s.charAt(first) == t.charAt(second)) {
-                first++;
-            }
-            second++;
+        int idx = 0;
+        for(int i = 0 ; i < t.length() && idx < s.length() ; i++){
+            if(s.charAt(idx) == t.charAt(i)) idx++;
         }
-
-        return first == s.length();
+        if(idx == s.length()) return true;
+        return false;
     }
 }
