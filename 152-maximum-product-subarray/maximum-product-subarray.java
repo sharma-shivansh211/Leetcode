@@ -1,23 +1,15 @@
 class Solution {
     public int maxProduct(int[] nums) {
-        int max = nums[0];
-        int currMax = nums[0];
-        int currMin = nums[0];
-
-        for (int i = 1; i < nums.length; i++) {
-
-            if (nums[i] < 0) {
-                int temp = currMax;
-                currMax = currMin;
-                currMin = temp;
-            }
-
-            currMax = Math.max(nums[i], currMax * nums[i]);
-            currMin = Math.min(nums[i], currMin * nums[i]);
-
-            max = Math.max(max, currMax);
+        int prefix = 1;
+        int suffix = 1;
+        int ans = Integer.MIN_VALUE;
+        for (int i = 0; i < nums.length; i++) {
+            if (prefix == 0) prefix = 1;
+            if (suffix == 0) suffix = 1;
+            prefix *= nums[i];
+            suffix *= nums[nums.length - i - 1];
+            ans = Math.max(ans, Math.max(prefix, suffix));
         }
-
-        return max;
+        return ans;
     }
 }
